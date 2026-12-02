@@ -1,14 +1,26 @@
 :root {
-  --basket-ink: #203935;
-  --basket-muted: #566860;
-  --basket-line: #d8dfda;
+  --basket-ink: #172033;
+  --basket-muted: #526174;
+  --basket-line: #d7dee8;
   --basket-paper: #ffffff;
-  --basket-accent: #17635b;
+  --basket-canvas: #f5f7fa;
+  --basket-accent: #2457d6;
+  --basket-accent-hover: #1c46ae;
+  --basket-selected: #eaf0ff;
+  --basket-control: #8795a9;
+  --basket-disabled-ink: #626e7f;
+  --basket-disabled-paper: #eef1f5;
 }
 [data-testid="stMainBlockContainer"] { padding-inline: 2rem; max-width: 1500px; margin-inline: auto; }
-.st-key-app_header { margin-block-end: .65rem; }
-.st-key-app_header h1 { letter-spacing: -.045em; }
-.st-key-workspace_nav { margin-block-end: 1.35rem; }
+.st-key-app_header { margin-block-end: .85rem; }
+.st-key-app_header h1 { color: var(--basket-ink); letter-spacing: -.04em; }
+.st-key-workspace_nav {
+  margin-block-end: 1.35rem;
+  padding: .35rem;
+  border: 1px solid var(--basket-line);
+  border-radius: .85rem;
+  background: var(--basket-paper);
+}
 .st-key-workspace_nav [data-testid="stButtonGroup"] { width: 100%; }
 .st-key-mobile_cart_bar { display: none; }
 .st-key-workspace_nav button { min-height: 44px; }
@@ -16,9 +28,10 @@
   position: sticky;
   inset-block-start: 1rem;
   background: var(--basket-paper);
-  border-top: 3px solid var(--basket-accent);
-  box-shadow: 0 8px 28px rgb(32 57 53 / 5%);
+  border-color: var(--basket-line);
+  box-shadow: 0 4px 18px rgb(23 32 51 / 4%);
 }
+.st-key-cart_panel h3 { color: var(--basket-ink); }
 .st-key-cart_panel [data-testid="stVerticalBlock"] { gap: .55rem; }
 .st-key-cart_panel [data-testid="stCaptionContainer"] p { line-height: 1.45; }
 [data-testid="stCaptionContainer"] p { color: var(--basket-muted); }
@@ -26,7 +39,7 @@
 [class*="st-key-product-card-"] {
   background: var(--basket-paper);
   border-color: var(--basket-line);
-  padding: .9rem;
+  padding: 1rem;
 }
 [class*="st-key-product-card-"] [data-testid="stImage"] { margin-inline: auto; }
 [class*="st-key-product-card-"] [data-testid="stVerticalBlock"] { gap: .5rem; }
@@ -34,9 +47,58 @@
   line-height: 1.5;
   overflow-wrap: anywhere;
 }
-[class*="st-key-product-card-"] [data-testid="stCaptionContainer"] p { min-height: 2.7em; }
-.st-key-recommendation_summary { background: var(--basket-paper); border-top: 3px solid var(--basket-accent); }
+[class*="st-key-product-card-"] [data-testid="stCaptionContainer"] p { line-height: 1.5; }
+[class*="st-key-product-card-"] [data-testid="stNumberInput"] input {
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+[class*="st-key-product-card-"] button { min-height: 44px; }
+.st-key-recommendation_summary {
+  background: var(--basket-paper);
+  border-color: var(--basket-line);
+  border-inline-start: 3px solid var(--basket-accent);
+}
 .st-key-recommendation_summary [data-testid="stMetricValue"] { font-variant-numeric: tabular-nums; }
+.st-key-catalog-pagination { min-height: 44px; }
+.st-key-catalog-pagination p { color: var(--basket-muted); font-variant-numeric: tabular-nums; }
+.st-key-catalog_previous button,
+.st-key-catalog_next button {
+  width: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  color: var(--basket-ink);
+  border-color: var(--basket-control);
+  background: var(--basket-paper);
+}
+/* 화살표의 한국어 이름은 접근성 트리에 남기고 화면에서만 접는다. */
+.st-key-catalog_previous button [data-testid="stMarkdownContainer"],
+.st-key-catalog_next button [data-testid="stMarkdownContainer"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+.st-key-catalog_previous button:disabled,
+.st-key-catalog_next button:disabled {
+  color: var(--basket-disabled-ink);
+  background: var(--basket-disabled-paper);
+  border-color: var(--basket-line);
+}
+.st-key-catalog_previous button:not(:disabled):hover,
+.st-key-catalog_next button:not(:disabled):hover {
+  color: var(--basket-accent-hover);
+  border-color: var(--basket-accent);
+  background: var(--basket-selected);
+}
+/* 입력 경계는 native 테마로 지정하고 카드·구획만 옅게 구분한다. */
+.st-key-shopping_workspace [data-testid="stForm"] { border-color: var(--basket-line); }
 .st-key-view-cart .st-key-shopping_workspace [data-testid="stHorizontalBlock"]:has(> [data-testid="stColumn"] .st-key-cart_panel) > [data-testid="stColumn"]:not(:has(.st-key-cart_panel)) {
   display: none;
 }
@@ -46,6 +108,7 @@
 button:focus-visible, a:focus-visible, [role="tab"]:focus-visible, [role="radio"]:focus-visible {
   outline: 3px solid var(--basket-accent); outline-offset: 3px;
 }
+input:focus-visible { outline-color: var(--basket-accent); }
 @media (max-width: 1280px) {
   [data-testid="stMainBlockContainer"] { padding-inline: 1rem; }
   .st-key-mobile_cart_bar { display: flex; background: var(--basket-paper); border-color: var(--basket-line); }
@@ -67,6 +130,8 @@ button:focus-visible, a:focus-visible, [role="tab"]:focus-visible, [role="radio"
   .st-key-app_header h1 { font-size: 1.5rem; }
   .st-key-workspace_nav button { padding-inline: .5rem; }
   .st-key-view-cart .st-key-cart_panel { padding: .75rem; }
+  [class*="st-key-product-card-"] { padding: .8rem; }
+  .st-key-shopping_workspace input, [data-testid="stDialog"] input { font-size: 1rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .st-key-shopping_workspace * { scroll-behavior: auto; }

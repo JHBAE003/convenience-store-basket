@@ -5,5 +5,7 @@ __pycache__/
 .env
 .env.*
 .streamlit/secrets.toml
+.streamlit/*.local.toml
+.pytest_cache/
 user_data/
 *.log
